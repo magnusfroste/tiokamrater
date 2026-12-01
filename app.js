@@ -51,14 +51,11 @@ function paintSound() {
   $('sound').setAttribute('aria-label', soundOn ? 'Ljud på' : 'Ljud av');
 }
 
-// ---- speech: the browser's own Swedish voice, for those who do not read yet ----
+// ---- speech: pre-recorded mp3 (omni), the same on every device - no browser voice ----
 function speak(text) {
-  if (!soundOn || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'sv-SE';
-  u.rate = 0.9;
-  speechSynthesis.speak(u);
+  if (!soundOn || !text) return;
+  if (window.__rost && window.__rost(text)) return;
+  console.warn('saknar mp3:', text);
 }
 
 // ---- a round ----
@@ -178,7 +175,7 @@ $('speak').addEventListener('click', () => speak(round.task.say));
 $('sound').addEventListener('click', () => {
   soundOn = !soundOn;
   store.write({ sound: soundOn });
-  if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+  if (!soundOn && window.__rostStopp) window.__rostStopp();
   if (!soundOn) report('sound_off');
   paintSound();
 });

@@ -18,6 +18,7 @@ export const APP = {
   maxLevel: 3,
 };
 
+const ORD = { 1: 'ett', 2: 'två', 3: 'tre', 4: 'fyra', 5: 'fem', 6: 'sex', 7: 'sju', 8: 'åtta', 9: 'nio' };
 const random = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 const shuffle = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
 
@@ -28,7 +29,7 @@ export function makeTask(level) {
   const wrong = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9].filter((x) => x !== answer)).slice(0, 3);
   return {
     prompt: `${n} + ? = 10`,
-    say: `Vilket tal ska du lägga till ${n} för att få tio?`,
+    say: `Vilket tal ska du lägga till ${ORD[n]} för att få tio?`,
     options: shuffle([answer, ...wrong]).map(String),
     answer: String(answer),
     hint: level < 3 ? 'Räkna de tomma ringarna.' : `Räkna upp från ${n} till tio.`,

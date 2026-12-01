@@ -11,7 +11,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
-  <script src="https://www.skolappar.com/kotten.js" defer></script>
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+  <script src="ljud/lines.js" defer></script>
+  <script src="ljud/rosten.js" defer></script>
 </head>
 <body>
   <main id="app" class="app">
@@ -28,6 +30,7 @@
       <p class="lead" id="lead">Vilket tal fattas för att det ska bli tio?</p>
       <button class="primary" id="play" type="button">Spela</button>
       <p class="stars" id="best" aria-live="polite"></p>
+      <p class="credit">Röst: OmniVoice (k2-fsa, CC BY-NC)</p>
     </section>
 
     <!-- A task: the question, a picture of it, the answers -->
